@@ -1,0 +1,41 @@
+import pandas as pd
+
+data = {
+    'Name': ['john', 'lucy', 'bob', 'Alice'],
+    'Salary': [3500, 4200, 3000, 2800],
+    'Department': ['IT', 'business', 'IT', 'Sales'],
+    'Gender': ['Male', 'Female', 'Male', 'Female']
+}
+df = pd.DataFrame(data)
+
+print(df.head())
+
+average_val = df['Salary'].mean()
+df['Salary'] = df['Salary'].fillna(average_val)
+print(average_val)
+
+high_salary = df[df['Salary'] > 3000]
+print(high_salary)
+
+dept_avg = df.groupby('Department')['Salary'].mean()
+
+df['Bonus'] = 0.1 * df['Salary']
+
+df['Total_Salary'] = df['Salary'] + df['Bonus']
+max_total = df['Total_Salary'].max()
+
+count_by_dept = df['Department'].value_counts()
+
+salary_median = df['Salary'].median()
+salary_std_dev = df['Salary'].std()
+print(salary_median)
+print(salary_std_dev)
+
+dep_stats = df.groupby('Department')['Salary'].agg(['mean', 'max'])
+print(dep_stats)
+
+avg_total = df['Total_Salary'].mean()
+print(avg_total)
+
+gender_pay = df.groupby('Gender')['Salary'].mean()
+print(gender_pay) 
